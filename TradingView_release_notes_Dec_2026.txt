@@ -1,0 +1,43 @@
+VIZARD · RELEASE NOTES (paste into "Release notes" when you update the script)
+────────────────────────────────────────────────────────────────────────
+
+[b]Dec 2026: the Rikugan blend on FOMC days[/b]
+
+Every number below is NQ + ES 1-minute, fitted on 2018–24 and scored once on 2025–26. A piece stayed in only if it held in both periods. The study and its code: github.com/unclehk2000/hueco-mundo-research
+
+[b]█ EVENT CLOCK SIZED BY RIKUGAN'S R[/b]
+• The event clock is now sized by Rikugan's implied range instead of ADR20: R = c × the prior VIX9D close ÷ 100 ÷ √252 × the 18:00 open (c: NQ 1.55, ES 1.12, RTY 1.72, YM 1.13), times the day's multiplier.
+• [b]Day 1 (the FOMC eve) ×0.91[/b] (×0.75 in 2025–26; error 0.358 → 0.317). [b]Decision day ×1.00:[/b] it ran ×1.20 in 2018–24 but ×0.99 in 2025–26, so it stays at plain R. Other days ×0.97.
+• New setting [b]Size by Rikugan R[/b] (on). It needs Day = Trading day (18:00); otherwise the clock stays at ADR20.
+
+[b]█ MORNING BANDS (to 14:00)[/b]
+• The decision day is compressed until the statement: its 18:00–13:59 range ran 0.66× a normal day's in 2018–24 and 0.65× in 2025–26 (p < 0.001 in both).
+• [b]FOMC morning bands[/b] (on): 0.45 / 0.59 / 0.79 / 1.11R from the session's low up and its high down; 2025–26 share beyond 71 / 54 / 21 / 7%.
+
+[b]█ RELEASE BANDS[/b]
+Completion bands, as Rikugan's, at the p25 / p50 / p75 / p90 on FOMC days. A band hides once the range passes it.
+• [b]Press conference 14:30–14:59:[/b] 0.33 / 0.47 / 0.71 / 1.02R. Share of 2025–26 days beyond each (target 75 / 50 / 25 / 10): 82 / 57 / 18 / 0.
+• [b]After the statement, 14:00–16:59:[/b] 0.67 / 0.97 / 1.33 / 1.65R; 2025–26: 75 / 36 / 11 / 7.
+• No bands for the 14:00–14:29 statement half hour: it ran 0.44R in 2018–24 and 0.28R in 2025–26.
+• [b]Release bands:[/b] Window + post-release (default), Window only, Post-release only, Off; one colour.
+
+[b]█ RELEASE TAG[/b]
+At the 14:00 bar ([b]Release tag[/b], on):
+• [b]next band by 17:00 · %:[/b] the strongest edge in the study. From the band the session had reached by 13:59, FOMC days reached the next Rikugan band +41.6 pt more often than normal days at the same minute in 2018–24, and +48.9 pt in 2025–26. From under 0.61R: 87% against 43% (2018–26).
+• [b]high first / low first · %:[/b] the session's nearer side and the odds a random walk gives it of going first (Brier +8% against a flat rate on 2025–26 FOMC days). On normal days the nearer extreme is taken first more often than distance implies after 14:00 (+9 pt); on FOMC days that pull is gone (−11 pt in 2018–24, −5 pt in 2025–26).
+• [b]◆ statement high / low:[/b] the first bar's far end. On a 1-minute chart the post-statement extreme was already in by then on 20% of FOMC days in 2018–24 and 18% in 2025–26 (normal days 11% / 12%).
+
+[b]█ ZN RESCALE (off by default)[/b]
+• [b]Rescale at +5 min from ZN:[/b] five minutes after the statement the post-14:00 bands are scaled by the size of ZN's move. 2025–26 error of the post-release median: 0.302 → 0.275. Needs ZN data (CBOT:ZN1!) on a 1 or 5-minute chart; ZN is requested only with it on.
+
+[b]█ FED DOTS[/b]
+• New [b]Fed dots as of[/b] date (16 Sep 2026). The Fed map header reads [b]⚠ DOTS OLD[/b] once a newer projections meeting (Mar, Jun, Sep, Dec) has passed, and the dot-plot row says so. The 9 Dec 2026 dots follow in the next update.
+
+[b]█ UNDER THE HOOD[/b]
+• 0 errors and 0 warnings on TradingView's compiler (4 Dec 2026).
+• Smaller compile: main body 39,830 → 32,926; largest block 8,739 → 6,255. Date lookups use binary search.
+• Settings rows line up again after TradingView's October input-alignment change.
+
+[b]What did not make it:[/b] the press-conference reversal at minutes 2–5 (it flipped sign in 2025–26), and the move in the first Fibonacci minutes after 14:00 as a guide to the rest of the day (a coin flip at every k).
+
+[i]Historical frequencies, not guarantees. Not financial advice.[/i]
