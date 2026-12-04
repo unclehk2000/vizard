@@ -93,13 +93,30 @@ Checked against CME's own page for 12 Oct 2026, every meeting was within 0.06 pe
 
 ## Event clock and tally
 
-- **Event clock (pane):** today's running range from 18:00 (or net move) is drawn against FOMC days, FOMC day 1 or normal days at the same time of day. It shows the median path with 25–75% and 10–90% bands, in half-hour steps scaled to today's ADR20. A NOW status reads *Above*, *Inside* or *Below* the middle half.
+- **Event clock (pane):** today's running range from 18:00 (or net move) is drawn against FOMC days, FOMC day 1 or normal days at the same time of day. It shows the median path with 25–75% and 10–90% bands, in half-hour steps sized to R × the day's multiplier (ADR20 with that off; see Rikugan blend). A NOW status reads *Above*, *Inside* or *Below* the middle half.
 - **Tally card:**
   - the last N FOMC days' up and down closes (trading day and RTH) and their average RTH gap;
   - where price sits in this week's and this month's range by octant;
   - the next decision day.
 
   *The octant is a locator, not a tested signal.*
+
+## Rikugan blend (Dec 2026)
+
+![Vizard, Rikugan blend](images/Vizard_blend_FOMC_2022-05-04_mock.png)
+
+*Mock-up on a random high-range FOMC day from the tested data (4 May 2022, as of 15:30).*
+
+The event clock is now sized by Rikugan's implied range, NQ + ES 1-minute. FOMC day stays at **1.00R**: its 1.20R of 2018–24 fell to 0.99R in 2025–26. Day 1 runs **0.91R** (0.75R in 2025–26). R = c × the prior VIX9D close ÷ 100 ÷ √252 × the 18:00 open (Rikugan's c: NQ 1.55, ES 1.12, RTY 1.72, YM 1.13). On 2025–26 event days, R × the day's multiplier missed the session range by 0.18–0.32 (mean absolute log error) against 0.23–0.43 for ADR20 × the event's median. It needs Day = Trading day (18:00); other anchors keep ADR20.
+
+- **Morning bands:** the decision day is compressed until 14:00: its 18:00–13:59 range ran 0.66× a normal day's in 2018–24 and 0.65× in 2025–26. The bands are that range's p25 / p50 / p75 / p90 on FOMC days, 0.45 / 0.59 / 0.79 / 1.11R (2025–26: 71 / 54 / 21 / 7% beyond).
+- **Release bands:** the press conference 14:30–14:59, 0.33 / 0.47 / 0.71 / 1.02R (2025–26: 82 / 57 / 18 / 0% beyond), and the range since 14:00 to 17:00, 0.67 / 0.97 / 1.33 / 1.65R (75 / 36 / 11 / 7%). The statement half hour shrank from 0.44R to 0.28R, so it gets none.
+- **Release tag:** the nearer side at 13:59 with its distance odds (they beat a flat rate by 8% on 2025–26 FOMC days; on normal days the nearer session extreme is taken first more often than distance implies after 14:00, a pull that FOMC days lack), and the odds of reaching the next Rikugan band by 17:00 from the band reached at 13:59: **87%** from under 0.61R (normal days 43%), 96% from 0.61R (42%), 61% from 0.77R and 62% from 1.00R (29% / 28%), 2018–26.
+- **◆ release bar:** its far end was already the post-14:00 extreme by the end of the first minute on 20% of FOMC days in 2018–24 and 18% in 2025–26 (normal days 11% / 12%).
+- **ZN rescale** (off by default): × exp(0.297 × (|move| ÷ 19.8 bp − 0.72)) at 14:05; 2025–26 error 0.302 → 0.275.
+- **Fed dots:** a date input for the dot plot; the Fed map flags *DOTS OLD* once a newer SEP meeting has passed.
+
+Full study and code: [hueco-mundo-research](https://github.com/unclehk2000/hueco-mundo-research).
 
 ## Layouts
 
