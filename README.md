@@ -17,6 +17,8 @@ TradingView indicator, Pine Script v6. Open source under the Mozilla Public Lice
 
 Every ✓ row held in 2018–24 and again in 2025–26. *It is a map of how FOMC days usually behave, not a signal generator.*
 
+> Also runs as a module of **[Hueco Mundo](https://github.com/unclehk2000/hueco-mundo)**, the macro event terminal that puts Desgarrón, Gran Rey Cero, Vizard and Hollow on one TradingView chart (Dec 2026).
+
 ## What it draws on price
 
 - **Statement and press conference:** the 14:00–14:30 and 14:30–16:14 windows are shaded. The 14:00 and 14:30 opens extend right of price.
